@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GK Question</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        h1 {
+            color: #2563eb;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .game-container {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            padding: 32px;
+            max-width: 650px;
+            width: 100%;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .lifelines {
+            color: #ef4444;
+            letter-spacing: 2px;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            color: #0f172a;
+            min-height: 55px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #f8fafc;
+            color: #334155;
+            border: 1.5px solid #cbd5e1;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .btn.correct {
+            background: #dcfce7 !important;
+            color: #166534 !important;
+            border-color: #22c55e !important;
+        }
+
+        .btn.wrong {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            border-color: #ef4444 !important;
+        }
+
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .screen h2 {
+            font-size: 1.5rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .screen p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .instruction-box {
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 15px 0 25px 0;
+            width: 100%;
+        }
+
+        .instruction-box p {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .instruction-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        .action-btn:hover {
+            background: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media(max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            .game-container { padding: 20px; }
+            .question-text { font-size: 0.95rem; }
+            .btn { font-size: 0.85rem; padding: 12px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GK Question</h1>
+        <p class="subtitle">Indian History, Constitution, Politics & General Knowledge</p>
+    </header>
+
+    <div class="game-container">
+        
+        <div id="start-screen" class="screen">
+            <h2>Welcome to GK Question!</h2>
+            <p>Test your knowledge of Indian History, Constitution, Politics, and General Knowledge.</p>
+            
+            <div class="instruction-box">
+                <p>• Answer questions as they progress from Easy to Difficult.</p>
+                <p>• You have 3 Lifelines—use them wisely!</p>
+                <p>• The game ends when you run out of lifelines.</p>
+                <p>• Try your best to beat your Highest Score!</p>
+            </div>
+
+            <button class="action-btn" onclick="startGame()">Start Game</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="stats-bar">
+                <div>Score: <span id="score" style="color: #2563eb;">0</span></div>
+                <div>Highest Score: <span id="high-score" style="color: #059669;">0</span></div>
+                <div class="lifelines">Lives: <span id="lives">❤️❤️❤️</span></div>
+            </div>
+
+            <div id="difficulty" class="difficulty-badge">Easy</div>
+            
+            <div id="question" class="question-text">Loading question...</div>
+
+            <div id="options" class="options-grid"></div>
+        </div>
+
+        <div id="game-over-screen" class="screen hidden">
+            <h2 style="color: #ef4444;">Game Over</h2>
+            <p>Your Final Score: <strong id="final-score" style="color: #0f172a;">0</strong></p>
+            <p>Highest Score: <strong id="best-score" style="color: #059669;">0</strong></p>
+            <button class="action-btn" onclick="startGame()">Try Again</button>
+        </div>
+
+    </div>
+
+    <footer>
+        Powered by Abhijeet Creations
+    </footer>
+
+    <script>
+        const questionBank = [
+            // EASY LEVEL (17 Questions)
+            { difficulty: "Easy", question: "Who is known as the Father of the Indian Constitution?", options: ["Mahatma Gandhi", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], answer: 1 },
+            { difficulty: "Easy", question: "What is the capital city of India?", options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"], answer: 1 },
+            { difficulty: "Easy", question: "Which river is considered the holy river of India?", options: ["Yamuna", "Narmada", "Ganga", "Godavari"], answer: 2 },
+            { difficulty: "Easy", question: "Who was the first Prime Minister of independent India?", options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Dr. B.R. Ambedkar", "Sardar Patel"], answer: 1 },
+            { difficulty: "Easy", question: "Which animal is the national animal of India?", options: ["Lion", "Elephant", "Bengal Tiger", "Leopard"], answer: 2 },
+            { difficulty: "Easy", question: "What is the national flower of India?", options: ["Rose", "Lotus", "Sunflower", "Jasmine"], answer: 1 },
+            { difficulty: "Easy", question: "In which year did India gain independence from British rule?", options: ["1945", "1947", "1950", "1952"], answer: 1 },
+            { difficulty: "Easy", question: "Who is known as the 'Iron Man of India'?", options: ["Subhas Chandra Bose", "Sardar Vallabhbhai Patel", "Bhagat Singh", "Lal Bahadur Shastri"], answer: 1 },
+            { difficulty: "Easy", question: "What is the official duration of the National Anthem of India?", options: ["45 seconds", "52 seconds", "60 seconds", "65 seconds"], answer: 1 },
+            { difficulty: "Easy", question: "Which is the highest mountain peak located in India?", options: ["Kanchenjunga", "Mount Everest", "Nanda Devi", "K2"], answer: 0 },
+            { difficulty: "Easy", question: "Who was the first President of India?", options: ["Dr. S. Radhakrishnan", "Dr. Rajendra Prasad", "Zakir Husain", "V.V. Giri"], answer: 1 },
+            { difficulty: "Easy", question: "Which city is known as the 'Pink City' of India?", options: ["Udaipur", "Jaipur", "Jodhpur", "Jaisalmer"], answer: 1 },
+            { difficulty: "Easy", question: "Who composed the Indian National Anthem 'Jana Gana Mana'?", options: ["Rabindranath Tagore", "Bankim Chandra Chattopadhyay", "Sarojini Naidu", "Sri Aurobindo"], answer: 0 },
+            { difficulty: "Easy", question: "Which state is known as the 'Spices Garden of India'?", options: ["Karnataka", "Kerala", "Tamil Nadu", "Andhra Pradesh"], answer: 1 },
+            { difficulty: "Easy", question: "What is the national aquatic animal of India?", options: ["Ganges River Dolphin", "Blue Whale", "Green Sea Turtle", "Dugong"], answer: 0 },
+            { difficulty: "Easy", question: "Where is the Supreme Court of India located?", options: ["Mumbai", "Kolkata", "New Delhi", "Bengaluru"], answer: 2 },
+            { difficulty: "Easy", question: "Which Indian festival is known as the 'Festival of Lights'?", options: ["Holi", "Diwali", "Dussehra", "Onam"], answer: 1 },
+
+            // MEDIUM LEVEL (17 Questions)
+            { difficulty: "Medium", question: "Which Article of the Indian Constitution deals with the Right to Equality?", options: ["Articles 12-13", "Articles 14-18", "Articles 19-22", "Articles 23-24"], answer: 1 },
+            { difficulty: "Medium", question: "In which year did the Quit India Movement start?", options: ["1920", "1930", "1942", "1947"], answer: 2 },
+            { difficulty: "Medium", question: "Who was the founder of the Maurya Empire?", options: ["Ashoka", "Chandragupta Maurya", "Bindusara", "Harsha"], answer: 1 },
+            { difficulty: "Medium", question: "Which Indian state has the longest coastline?", options: ["Maharashtra", "Tamil Nadu", "Gujarat", "Andhra Pradesh"], answer: 2 },
+            { difficulty: "Medium", question: "Who was the first female Prime Minister of India?", options: ["Sarojini Naidu", "Indira Gandhi", "Pratibha Patil", "Sucheta Kripalani"], answer: 1 },
+            { difficulty: "Medium", question: "In which year was the Constitution of India adopted by the Constituent Assembly?", options: ["1947", "1949", "1950", "1951"], answer: 1 },
+            { difficulty: "Medium", question: "Which viceroy was responsible for the Partition of Bengal in 1905?", options: ["Lord Ripon", "Lord Curzon", "Lord Canning", "Lord Mountbatten"], answer: 1 },
+            { difficulty: "Medium", question: "Who presided over the famous Lahore Session of Congress in 1929 where 'Purna Swaraj' was declared?", options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Subhas Chandra Bose", "Motilal Nehru"], answer: 1 },
+            { difficulty: "Medium", question: "What is the minimum age required to become the President of India?", options: ["25 years", "30 years", "35 years", "40 years"], answer: 2 },
+            { difficulty: "Medium", question: "Which Fundamental Right was removed by the 44th Constitutional Amendment in 1978?", options: ["Right to Freedom", "Right to Property", "Right to Equality", "Right against Exploitation"], answer: 1 },
+            { difficulty: "Medium", question: "Who founded the Arya Samaj in 1875?", options: ["Swami Dayananda Saraswati", "Raja Ram Mohan Roy", "Swami Vivekananda", "Ishwar Chandra Vidyasagar"], answer: 0 },
+            { difficulty: "Medium", question: "Which house of the Indian Parliament is called the 'Upper House'?", options: ["Lok Sabha", "Rajya Sabha", "Vidhan Sabha", "Vidhan Parishad"], answer: 1 },
+            { difficulty: "Medium", question: "The Dandi March led by Mahatma Gandhi was against which tax?", options: ["Land Tax", "Salt Tax", "Textile Tax", "Income Tax"], answer: 1 },
+            { difficulty: "Medium", question: "Who was the Mughal Emperor during the Battle of Plassey (1757)?", options: ["Shah Alam II", "Alamgir II", "Bahadur Shah II", "Akbar II"], answer: 1 },
+            { difficulty: "Medium", question: "Which Article of the Indian Constitution guarantees the 'Right to Constitutional Remedies'?", options: ["Article 21", "Article 32", "Article 44", "Article 51A"], answer: 1 },
+            { difficulty: "Medium", question: "Who was the first woman President of India?", options: ["Pratibha Patil", "Droupadi Murmu", "Indira Gandhi", "Sarojini Naidu"], answer: 0 },
+            { difficulty: "Medium", question: "Which channel separates the Andaman Islands from the Nicobar Islands?", options: ["8 Degree Channel", "9 Degree Channel", "10 Degree Channel", "11 Degree Channel"], answer: 2 },
+
+            // HARD LEVEL (17 Questions)
+            { difficulty: "Hard", question: "Which Constitutional Amendment Act is popularly known as the 'Mini-Constitution'?", options: ["42nd Amendment Act", "44th Amendment Act", "73rd Amendment Act", "86th Amendment Act"], answer: 0 },
+            { difficulty: "Hard", question: "Who was the Governor-General of India during the Revolt of 1857?", options: ["Lord Dalhousie", "Lord Canning", "Lord Curzon", "Lord Ripon"], answer: 1 },
+            { difficulty: "Hard", question: "Which battle in 1757 established British political supremacy in Bengal?", options: ["Battle of Buxar", "Battle of Plassey", "Third Battle of Panipat", "Battle of Wandiwash"], answer: 1 },
+            { difficulty: "Hard", question: "Who founded the 'Atmiya Sabha' in 1815?", options: ["Swami Vivekananda", "Raja Ram Mohan Roy", "Ishwar Chandra Vidyasagar", "Dayananda Saraswati"], answer: 1 },
+            { difficulty: "Hard", question: "Which Schedule of the Indian Constitution lists the officially recognized languages?", options: ["7th Schedule", "8th Schedule", "9th Schedule", "10th Schedule"], answer: 1 },
+            { difficulty: "Hard", question: "The concept of 'Directive Principles of State Policy' (DPSP) in India was borrowed from which country?", options: ["USA", "Ireland", "Britain", "Canada"], answer: 1 },
+            { difficulty: "Hard", question: "Who was the Chairman of the Drafting Committee of the Constituent Assembly?", options: ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Alladi Krishnaswamy Ayyar", "K.M. Munshi"], answer: 1 },
+            { difficulty: "Hard", question: "Under which Article can the President of India declare a Financial Emergency?", options: ["Article 352", "Article 356", "Article 360", "Article 368"], answer: 2 },
+            { difficulty: "Hard", question: "Who was the Governor-General who abolished the practice of Sati in 1829?", options: ["Lord William Bentinck", "Lord Cornwallis", "Lord Wellesley", "Lord Hastings"], answer: 0 },
+            { difficulty: "Hard", question: "Which Session of the Indian National Congress was presided over by Mahatma Gandhi?", options: ["Belgaum, 1924", "Haripura, 1938", "Calcutta, 1920", "Kanpur, 1925"], answer: 0 },
+            { difficulty: "Hard", question: "Who led the Bardoli Satyagraha in 1928?", options: ["Mahatma Gandhi", "Sardar Vallabhbhai Patel", "Morarji Desai", "Jawaharlal Nehru"], answer: 1 },
+            { difficulty: "Hard", question: "Which Constitutional Amendment introduced Panchayati Raj System in India?", options: ["42nd Amendment", "44th Amendment", "73rd Amendment", "74th Amendment"], answer: 2 },
+            { difficulty: "Hard", question: "Who wrote the famous book 'Poverty and Un-British Rule in India'?", options: ["R.C. Dutt", "Dadabhai Naoroji", "Gopal Krishna Gokhale", "Bal Gangadhar Tilak"], answer: 1 },
+            { difficulty: "Hard", question: "Which viceroy established the ASI (Archaeological Survey of India) in 1904?", options: ["Lord Curzon", "Lord Lytton", "Lord Dufferin", "Lord Hardinge"], answer: 0 },
+            { difficulty: "Hard", question: "What is the maximum term limit for the Chief Election Commissioner of India?", options: ["5 years or 62 years of age", "6 years or 65 years of age", "5 years or 65 years of age", "6 years or 62 years of age"], answer: 1 },
+            { difficulty: "Hard", question: "Who was the British Prime Minister when India achieved Independence in 1947?", options: ["Winston Churchill", "Clement Attlee", "Ramsay MacDonald", "Neville Chamberlain"], answer: 1 },
+            { difficulty: "Hard", question: "Which Article of the Constitution gives power to Parliament to amend the Constitution?", options: ["Article 352", "Article 356", "Article 360", "Article 368"], answer: 3 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let lives = 3;
+        let highScore = localStorage.getItem("gk_high_score") || 0;
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const gameOverScreen = document.getElementById("game-over-screen");
+
+        const scoreElement = document.getElementById("score");
+        const highScoreElement = document.getElementById("high-score");
+        const livesElement = document.getElementById("lives");
+        const difficultyElement = document.getElementById("difficulty");
+        const questionElement = document.getElementById("question");
+        const optionsElement = document.getElementById("options");
+
+        function updateHighScoreDisplay() {
+            highScoreElement.textContent = highScore;
+            document.getElementById("best-score").textContent = highScore;
+        }
+
+        function updateLivesDisplay() {
+            let hearts = "";
+            for (let i = 0; i < lives; i++) {
+                hearts += "❤️";
+            }
+            livesElement.textContent = hearts || "None";
+        }
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            lives = 3;
+            scoreElement.textContent = score;
+            updateLivesDisplay();
+            updateHighScoreDisplay();
+
+            startScreen.classList.add("hidden");
+            gameOverScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= questionBank.length) {
+                currentQuestionIndex = 0; 
+            }
+
+            const currentQ = questionBank[currentQuestionIndex];
+            difficultyElement.textContent = currentQ.difficulty;
+            questionElement.textContent = `${currentQuestionIndex + 1}. ${currentQ.question}`;
+            optionsElement.innerHTML = "";
+
+            currentQ.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.classList.add("btn");
+                button.textContent = option;
+                button.onclick = () => checkAnswer(index, button);
+                optionsElement.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, selectedButton) {
+            const currentQ = questionBank[currentQuestionIndex];
+            const buttons = optionsElement.querySelectorAll(".btn");
+            
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === currentQ.answer) {
+                selectedButton.classList.add("correct");
+                score += 10;
+                scoreElement.textContent = score;
+                
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem("gk_high_score", highScore);
+                    updateHighScoreDisplay();
+                }
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                }, 1000);
+
+            } else {
+                selectedButton.classList.add("wrong");
+                buttons[currentQ.answer].classList.add("correct");
+                lives--;
+                updateLivesDisplay();
+
+                setTimeout(() => {
+                    if (lives <= 0) {
+                        endGame();
+                    } else {
+                        currentQuestionIndex++;
+                        loadQuestion();
+                    }
+                }, 1200);
+            }
+        }
+
+        function endGame() {
+            quizScreen.classList.add("hidden");
+            gameOverScreen.classList.remove("hidden");
+            document.getElementById("final-score").textContent = score;
+            document.getElementById("best-score").textContent = highScore;
+        }
+
+        updateHighScoreDisplay();
+    </script>
+</body>
+</html>
